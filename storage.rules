@@ -1,0 +1,66 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'rohansingh5506@gmail.com';
+    }
+
+    function isValidVideoUpload() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 50 * 1024 * 1024 &&
+        request.resource.contentType.matches('video/(mp4|webm)');
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    function isValidReferenceUpload() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        (
+          request.resource.contentType.matches('image/(jpeg|png|webp)') ||
+          request.resource.contentType == 'application/pdf'
+        );
+    }
+
+    // 1. Portfolio Videos (/videos/{videoId}/{fileName})
+    match /videos/{videoId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdmin() && isValidVideoUpload();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // 2. Video Posters & Catalogue/Project Images (/images/{folder}/{fileName})
+    match /images/{folder}/{fileName} {
+      allow read: if true;
+      allow create, update: if isVerifiedAdmin() && isValidImageUpload();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // 3. Customer Enquiry Reference Uploads (/enquiries/{enquiryId}/{fileName})
+    match /enquiries/{enquiryId}/{fileName} {
+      allow read: if isVerifiedAdmin();
+      allow create: if isSignedIn() && isValidReferenceUpload();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Global default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

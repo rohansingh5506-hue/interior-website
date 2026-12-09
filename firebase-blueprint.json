@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator registry entry keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "minLength": 5
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "superadmin"],
+          "maxLength": 32,
+          "minLength": 4
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Luxury curtain, blind, wallpaper, flooring, or custom furniture product entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["curtains", "blinds", "wallpaper", "flooring-furniture"],
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "subcategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sku": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "descriptionAr": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "image": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "material": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "texture": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "style": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "colors": { "type": "array", "description": "Available color swatches (max 10)" },
+        "sizes": { "type": "array", "description": "Available dimension presets (max 10)" },
+        "specifications": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "maintenance": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "availability": {
+          "type": "string",
+          "enum": ["Made to Measure", "In Stock - Dubai Atelier", "Bespoke Commission"],
+          "minLength": 5,
+          "maxLength": 50
+        },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "nameAr",
+        "category",
+        "subcategory",
+        "sku",
+        "description",
+        "descriptionAr",
+        "image",
+        "material",
+        "texture",
+        "style",
+        "colors",
+        "sizes",
+        "specifications",
+        "maintenance",
+        "availability",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Completed luxury residential or commercial interior design project in the UAE.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "titleAr": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "location": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "locationAr": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "propertyType": {
+          "type": "string",
+          "enum": ["Residential", "Commercial", "Villas", "Apartments", "Penthouse", "Offices", "Hospitality"],
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "roomCategory": {
+          "type": "string",
+          "enum": ["Living Rooms", "Bedrooms", "Kitchens", "Full Property", "Executive Suite"],
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "style": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "completionDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1800 },
+        "descriptionAr": { "type": "string", "minLength": 10, "maxLength": 1800 },
+        "image": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "beforeImage": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "afterImage": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "services": { "type": "array", "description": "Related service slugs (max 8)" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "titleAr",
+        "location",
+        "locationAr",
+        "propertyType",
+        "roomCategory",
+        "style",
+        "completionDate",
+        "description",
+        "descriptionAr",
+        "image",
+        "beforeImage",
+        "afterImage",
+        "services",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlogArticle": {
+      "title": "BlogArticle",
+      "description": "Architectural editorial journal article optimized for UAE interior search intent.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "titleAr": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "category": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "excerptAr": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 8000 },
+        "contentAr": { "type": "string", "minLength": 20, "maxLength": 8000 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "publishedDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "readingTime": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "image": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "seoTitle": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "seoDescription": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "titleAr",
+        "slug",
+        "category",
+        "excerpt",
+        "excerptAr",
+        "content",
+        "contentAr",
+        "author",
+        "publishedDate",
+        "readingTime",
+        "image",
+        "seoTitle",
+        "seoDescription",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer consultation booking, bespoke product customization request, or smart project quotation submission containing PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the submitting customer or admin"
+        },
+        "enquiryType": {
+          "type": "string",
+          "enum": ["consultation", "customization", "quotation", "product-enquiry"],
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^(\\+971|00971|05)[0-9\\s\\-]{7,14}$"
+        },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "propertyType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "serviceRequired": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "preferredDate": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "preferredTime": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "dimensionsSummary": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "specificationSummary": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "referenceImageName": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["new", "pending", "approved", "rescheduled", "rejected", "completed"],
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "assignedRep": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "internalNotes": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "enquiryType",
+        "fullName",
+        "email",
+        "phone",
+        "location",
+        "propertyType",
+        "serviceRequired",
+        "preferredDate",
+        "preferredTime",
+        "dimensionsSummary",
+        "specificationSummary",
+        "notes",
+        "referenceImageName",
+        "status",
+        "assignedRep",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable brand settings, contact details, and homepage editable content.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "heroHeadline": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "heroHeadlineAr": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "phoneDisplay": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "contactEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "addressEn": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "addressAr": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "statYearsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "statProjectsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "statClientsLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "statCategoriesLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "heroHeadline",
+        "heroHeadlineAr",
+        "whatsappNumber",
+        "phoneDisplay",
+        "contactEmail",
+        "addressEn",
+        "addressAr",
+        "statYearsLabel",
+        "statProjectsLabel",
+        "statClientsLabel",
+        "statCategoriesLabel",
+        "updatedAt"
+      ]
+    },
+    "VideoPortfolio": {
+      "title": "VideoPortfolio",
+      "description": "Demonstration or commissioned interior design video portfolio entry for the moving marquee and video gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "descriptionAr": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "videoUrl": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "posterUrl": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "altText": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "titleAr",
+        "category",
+        "description",
+        "descriptionAr",
+        "videoUrl",
+        "posterUrl",
+        "featured",
+        "enabled",
+        "sortOrder",
+        "altText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerReview": {
+      "title": "CustomerReview",
+      "description": "Approved and verified customer review entry managed by administrators.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clientRole": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clientRoleAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "locationAr": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "serviceCategory": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "quoteAr": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "projectImage": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "verified": { "type": "boolean" },
+        "permissionGranted": { "type": "boolean" },
+        "sourceAttribution": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "approvedDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "clientRole",
+        "clientRoleAr",
+        "location",
+        "locationAr",
+        "serviceCategory",
+        "rating",
+        "quote",
+        "quoteAr",
+        "projectImage",
+        "verified",
+        "permissionGranted",
+        "sourceAttribution",
+        "approvedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry keyed by user UID."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public luxury home furnishing and window treatment product catalogue."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Public portfolio of completed residential and commercial interior projects."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/BlogArticle" },
+      "description": "Public editorial blog articles for SEO and interior design inspiration."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Private customer consultation bookings, product customizations, and quotation requests."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable brand configuration and admin-editable site settings."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoPortfolio" },
+      "description": "Public moving video portfolio entries managed by administrators."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/CustomerReview" },
+      "description": "Public verified customer reviews managed and approved by administrators."
+    }
+  }
+}

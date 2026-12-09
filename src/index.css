@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #F6F3ED;
+    --bg-beige: #EAE3D8;
+    --text-charcoal: #20211F;
+    --bg-deep-black: #141513;
+    --text-muted: #77736D;
+    --accent-gold: #B69A72;
+    --bg-deep: #20211F;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-arabic: 'Noto Kufi Arabic', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  body {
+    overflow-x: hidden;
+    margin: 0;
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-editorial {
+    font-family: var(--font-arabic);
+    line-height: 1.35;
+  }
+}
+
+/* ============================================================================
+   XYZ ARCHITECTURAL GLASSMORPHISM DESIGN SYSTEM
+   Includes solid high-contrast fallbacks for browsers without backdrop-filter
+   ============================================================================ */
+
+/* 1. Warm Ivory Translucent Navigation & Dropdown Surface */
+.xyz-glass-nav {
+  background-color: rgba(246, 243, 237, 0.96);
+  border-bottom: 1px solid rgba(32, 33, 31, 0.1);
+  box-shadow: 0 10px 30px -10px rgba(20, 21, 19, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .xyz-glass-nav {
+    background-color: rgba(246, 243, 237, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+  }
+}
+
+/* 2. Soft Translucent White Architectural Card (Service Cards, Project Dossiers, Forms, Admin Widgets) */
+.xyz-glass-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(32, 33, 31, 0.11);
+  box-shadow: 0 12px 32px -12px rgba(20, 21, 19, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .xyz-glass-card {
+    background-color: rgba(255, 255, 255, 0.76);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+  }
+}
+
+.xyz-glass-card:hover {
+  border-color: rgba(182, 154, 114, 0.65);
+  box-shadow: 0 18px 38px -12px rgba(20, 21, 19, 0.13), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 3. Deep Charcoal & Black Glass Overlay (Hero Content Overlays, Video Controls, Gallery Controls) */
+.xyz-glass-dark {
+  background-color: rgba(20, 21, 19, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .xyz-glass-dark {
+    background-color: rgba(20, 21, 19, 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+/* 4. Champagne-Gold Accented Glass Control (Floating WhatsApp, Active Video Badges, Luxury CTAs) */
+.xyz-glass-gold {
+  background-color: rgba(20, 21, 19, 0.92);
+  border: 1px solid rgba(182, 154, 114, 0.55);
+  box-shadow: 0 14px 34px -10px rgba(20, 21, 19, 0.45), inset 0 1px 0 0 rgba(182, 154, 114, 0.28);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .xyz-glass-gold {
+    background-color: rgba(20, 21, 19, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+/* 5. Warm Ivory Subtle Glass Panel (Filter Bars, Product Detail Overlays, Modal Containers) */
+.xyz-glass-panel {
+  background-color: rgba(246, 243, 237, 0.95);
+  border: 1px solid rgba(32, 33, 31, 0.13);
+  box-shadow: 0 16px 40px -14px rgba(20, 21, 19, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .xyz-glass-panel {
+    background-color: rgba(246, 243, 237, 0.86);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+  }
+}
+
+/* ============================================================================
+   CONTINUOUS MARQUEE ANIMATIONS (Respects prefers-reduced-motion)
+   ============================================================================ */
+
+@keyframes xyz-marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes xyz-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.xyz-marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: xyz-marquee-rtl;
+  animation-duration: var(--marquee-duration, 48s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xyz-marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: xyz-marquee-ltr;
+  animation-duration: var(--marquee-duration, 56s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xyz-marquee-row:hover .xyz-marquee-track-rtl,
+.xyz-marquee-row:hover .xyz-marquee-track-ltr,
+.xyz-marquee-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xyz-marquee-track-rtl,
+  .xyz-marquee-track-ltr {
+    animation-play-state: paused !important;
+  }
+  .xyz-glass-card {
+    transition: none;
+  }
+}
